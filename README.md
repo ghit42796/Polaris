@@ -15,6 +15,7 @@ every session inherits them.
 | `/polaris:no-bare-codes` | Every reply | Gives every code in a reply — P7, D1, option A/B — its meaning right beside it at first use, so the reader never has to decode one |
 | `/polaris:owner-review` | A plan, contract, or option list is about to be shown; work is about to be reported done | Reads the draft as the person who answers for the result: fixes and reverts what it can, decides what the evidence settles, and brings only the questions only you can answer |
 | `/polaris:adversarial-review` | Work finishes, before the closing report | Has fresh subagents try to break the work, each with one assignment, so "done" is never the author grading their own work. Scaled to what changed: none for a lookup, values you dictated, or memory and report files; two critics, with their evidence re-run in place of a judge, for non-production changes and for follow-ups wholly inside work already fully reviewed; five critics and a separate judge for a production-facing change. Once you say to skip it, it stays off for the session unless you limited it to one task |
+| `/polaris:trace-mechanism` | You ask to fully understand how a change or an existing feature works. Only then — never on every turn | Writes a report into the project's `docs/`: every action and its logic, every data change with where it lives (client, web server, backend, database, cache, external), diagrams, and a source beside every claim. `check-citations.mjs` re-opens every cited line; `build-html.mjs` builds an offline, light/dark `.html` beside the `.md`. Needs Node, plus npm, tar and network on the first HTML build |
 
 ## Design
 
@@ -64,6 +65,9 @@ ones a model cannot be trusted to remember to load, so they are not left to memo
 Skills in its `TRIGGERS` list — `adversarial-review` — fire once per task, not on every
 reply, so only their frontmatter `description` goes in: one line saying when to load the
 skill, about 120 tokens, instead of its full text.
+
+`trace-mechanism` is in neither list. Its report is long and costly to produce, so it
+loads only when you ask for one; its description alone decides that.
 
 The script reads the skills from disk rather than embedding copies, costs roughly 1.6k
 tokens per turn, and skips any skill it cannot read — it must never block a prompt.

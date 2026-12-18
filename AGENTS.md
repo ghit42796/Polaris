@@ -11,6 +11,7 @@ The working protocol this repo defines, applied to this repo.
 - **`/polaris:no-bare-codes`** — Use when writing any reply that contains a code or short label - P7, D1, T3, R2, option A/B, step 2, a finding or ticket ID - before sending it. Every reply, not just the final one.
 - **`/polaris:owner-review`** — Use when a plan, spec, contract, or list of options is drafted and about to be shown to the user, and when work is finished and about to be reported as done - before either message is sent.
 - **`/polaris:adversarial-review`** — Use when the work of a task is finished, before its 結案報告 is written - has reviewers other than the author try to break the deliverable, so "done" is never the author grading their own work. Fires automatically on completion, scaled to what changed - none for a lookup, two critics for non-production changes and for follow-ups inside already-reviewed work, five critics and a judge for production-facing ones.
+- **`/polaris:trace-mechanism`** — Use when the user asks to fully understand how a code change or an existing feature works - every action, the logic behind it, and every data change together with where that data lives (browser, web server, backend, database, cache, external service) - with diagrams and a checkable source for every claim. Not for a quick question about what one function does.
 
 ## Never touch
 
